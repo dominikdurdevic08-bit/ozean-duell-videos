@@ -56,6 +56,20 @@ function blauwal(a) {
   st.push(stroke([1.0, .045], [.86, .055], [.72, .04]));
   return { L, st, eyes: [[.72, .0, .045]] };
 }
+function buckelwal(a) {                      // humpback: stocky, dark, very long white flippers, knobs on the head
+  const Yb = p => p.map(([x, y]) => [x, y * 1.6]);
+  const C = { body: '#3f4c62', belly: '#e4e9ef', fin: '#eef2f6', knob: '#5d6b82' };
+  const body = smooth(swing(Yb([[1.03, .03], [1, -.06], [.86, -.13], [.5, -.17], [0, -.17], [-.35, -.13], [-.68, -.06], [-.84, -.04], [-.98, -.2], [-1.13, -.28], [-1.05, -.08], [-1.0, 0], [-1.05, .08], [-1.13, .27], [-.98, .18], [-.84, .05], [-.6, .09], [-.2, .15], [.2, .17], [.6, .15], [.88, .1], [1.0, .07]]), a.ph, a.amp ?? .1));
+  const fl = a.ph ? Math.sin(a.ph * .7) * .04 : 0;
+  const L = [{ p: smooth(swing([[-.5, -.2], [-.44, -.29], [-.36, -.21]], a.ph, a.amp ?? .1)), c: C.body, out: 1 }, { p: body, c: C.body, out: 1 },
+    { p: smooth(Yb([[1.02, .05], [.6, .13], [.0, .16], [.1, .09], [.6, .07]])), c: C.belly, clip: body }];
+  for (const [x, y] of [[.95, -.05], [.88, -.11], [.8, -.15], [.72, -.18], [.9, .0], [.83, -.06]]) L.push({ p: ell(x, y, .022, .022), c: C.knob, clip: body });
+  L.push({ p: tube([[.45, .16], [.32, .38 + fl], [.15, .58 + fl], [-.02, .72 + fl]], .07, .025), c: C.fin, out: 1 });
+  const st = []; for (let k = 0; k < 5; k++) st.push(stroke([.95 - k * .02, .1 + k * .02], [.6, .14 + k * .02], [.1, .19 + k * .008]));
+  for (const k of [.25, .5, .75]) { const x = lerp(.4, 0, k), y = lerp(.2, .66, k); st.push(stroke([x - .03, y - .02], [x, y], [x + .03, y + .02])); }
+  st.push(stroke([1.0, .05], [.86, .065], [.7, .05]));
+  return { L, st, eyes: [[.66, .02, .05]] };
+}
 function orca(a) {
   const C = { body: '#1d2330', white: '#f4f6f8', grey: '#8590a0' };
   const body = smooth(swing([[1.0, .04], [.96, -.04], [.85, -.12], [.6, -.24], [.2, -.28], [-.3, -.2], [-.7, -.07], [-.82, -.05], [-.95, -.2], [-1.1, -.27], [-1.03, -.09], [-.98, 0], [-1.03, .09], [-1.1, .25], [-.95, .17], [-.82, .05], [-.55, .12], [-.1, .22], [.35, .22], [.7, .15], [.9, .1]], a.ph, a.amp ?? .1));
@@ -123,10 +137,10 @@ function pottwal(a) {
   const st = []; for (let i = 0; i < 6; i++) { const x = -.55 + i * .09; st.push(stroke([x, -.2], [x + .04, -.05], [x, .1])); }
   return { L, st, eyes: [[.44, .1, .07]], pjaw: a.open || 0 };
 }
-const MAKE = { megalodon, weisshai, bullenhai, blauwal, orca, krokodil, krebs, krake, pottwal };
-const BS = { megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
+const MAKE = { megalodon, weisshai, bullenhai, blauwal, buckelwal, orca, krokodil, krebs, krake, pottwal };
+const BS = { megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, buckelwal: 245, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
 const TOP = { krokodil: -.35, krake: -1.0, krebs: -.6, orca: -.85, megalodon: -.75, weisshai: -.65, bullenhai: -.7 };                                       // crown height
-const HEAD = { krake: [.25, -.25], krebs: [.8, .1], krokodil: [.85, .02], pottwal: [.75, .05], orca: [.8, .05], blauwal: [.85, .05] };   // where the face is (for close-ups)
+const HEAD = { krake: [.25, -.25], krebs: [.8, .1], krokodil: [.85, .02], pottwal: [.75, .05], orca: [.8, .05], blauwal: [.85, .05], buckelwal: [.85, .05] };   // where the face is (for close-ups)
 
 function pottwalJaw(open, lw) {
   const hx = .34, hy = .24, an = open * .55, c = Math.cos(an), sn = Math.sin(an);
@@ -234,7 +248,7 @@ const FL = HIT[2].t + (HIT[2].type === 'roll' ? .9 : 0);                     // 
 const SCORE = [...CFG.rounds.map((r, i) => [RT[i][1] - .7, r.point]), [FL + 1.25, WIN]];
 const FLASH = [T.r1, T.r2, T.r3, T.fight, T.win];
 const CLASH = .62;
-const hasJaw = k => !['blauwal', 'krebs', 'krake'].includes(k);
+const hasJaw = k => !['blauwal', 'buckelwal', 'krebs', 'krake'].includes(k);
 const scr = (cam, x, y) => [(x - cam.x) * cam.z + 540, (y - cam.y) * cam.z + 960];   // world → design screen
 
 function scene(t) {

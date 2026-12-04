@@ -1,0 +1,15 @@
+{"A": {"kind": "orca", "name": "ORCA", "short": "ORCA", "col": "#e8eef5"},
+ "B": {"kind": "buckelwal", "name": "BUCKELWAL", "short": "BUCKELWAL", "col": "#7fd3ff"},
+ "winner": "B",
+ "rounds": [
+  {"type": "race", "title": "RUNDE 1: TEMPO", "point": "A", "label": "TURBO!", "cue": [["v2", "überholt"]]},
+  {"type": "size", "title": "RUNDE 2: GRÖSSE", "point": "B", "len": [9, 16], "label": ["bis 9 m", "bis 16 m"], "cue": [["v3", "^neun|^9"], ["v3", "sechzehn|^16"]]},
+  {"type": "weigh", "title": "RUNDE 3: GEWICHT", "point": "B", "len": [9, 16], "label": ["bis 10 t", "über 30 t"], "cue": [["v4", "^zehn|^10"], ["v4", "dreißig|^30"]]}
+ ],
+ "fight": [
+  {"who": "A", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "B", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "B", "type": "slap", "cue": ["v5", "^flossen", "end", 0.2], "word": "FLOSSEN-SCHLAG!"}
+ ],
+ "fact": {"cue": ["v6", "^retten"], "text": "Retter der Robben!", "show": 3},
+ "cta": {"cue": ["v6", "^wer$"]}}
