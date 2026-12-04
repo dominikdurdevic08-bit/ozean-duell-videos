@@ -1,9 +1,10 @@
 import math, numpy as np
 from PIL import Image, ImageDraw
+TOON=False  # cartoon.py setzt True: große Comic-Augen
 def _fish(kind,L,t,d,Wd,Hd):
     cy=Hd*0.52; x0=L*0.03
     P=dict(orca=dict(amp=.03,spd=.6),shark=dict(amp=.045,spd=.9),mega=dict(amp=.04,spd=.7),bull=dict(amp=.045,spd=.9),
-           blue=dict(amp=.035,spd=.5),sperm=dict(amp=.03,spd=.5))[kind]
+           blue=dict(amp=.035,spd=.5),sperm=dict(amp=.03,spd=.5),hump=dict(amp=.035,spd=.45))[kind]
     def sp(u): return cy+L*P['amp']*math.sin(2*math.pi*(u*0.9-t*P['spd']))*u**2.2
     def h(u):
         if kind=="orca":
@@ -19,6 +20,9 @@ def _fish(kind,L,t,d,Wd,Hd):
         if kind=="blue":
             if u<0.22: return L*0.075*max(0.0,1-(1-u/0.22)**2)**0.5
             return L*0.075*max(0.07,1-((u-0.22)/0.66)**1.5*0.93)
+        if kind=="hump":
+            if u<0.3: return L*0.1*max(0.0,1-(1-u/0.3)**2)**0.55
+            return L*0.1*max(0.07,1-((u-0.3)/0.6)**1.4*0.93)
         if kind=="sperm":
             if u<0.36: return L*0.105*(0.88+0.12*math.sin(u/0.36*math.pi/2))
             return L*0.105*max(0.06,1-((u-0.36)/0.52)**1.2*0.94)
@@ -31,7 +35,7 @@ def _fish(kind,L,t,d,Wd,Hd):
     ue=0.88; ex,ey=x0+ue*L,sp(ue); ang=math.atan2(sp(ue)-sp(ue-0.02),L*0.02)
     def R(px,py): return (ex+px*math.cos(ang)-py*math.sin(ang), ey+px*math.sin(ang)+py*math.cos(ang))
     C=dict(orca=((22,24,32),(245,248,252)),shark=((105,122,140),(240,244,248)),mega=((62,72,88),(215,222,230)),
-           bull=((125,122,108),(235,232,222)),blue=((60,92,130),(150,182,205)),sperm=((78,78,86),(120,120,128)))[kind]
+           bull=((125,122,108),(235,232,222)),blue=((60,92,130),(150,182,205)),sperm=((78,78,86),(120,120,128)),hump=((48,58,74),(205,212,220)))[kind]
     dark=C[0]+(255,); light=C[1]+(255,)
     def belly(u0,u1,topf,n=50):
         uu=np.linspace(u0,u1,n)
@@ -48,6 +52,13 @@ def _fish(kind,L,t,d,Wd,Hd):
         pa=0.75+0.12*math.sin(t*2.4); ca,sa=math.cos(pa),math.sin(pa)
         cx_,cy_=px+ca*L*.06,py+sa*L*.06; A,B=L*.075,L*.033
         d.polygon([(cx_+A*math.cos(k)*ca-B*math.sin(k)*sa, cy_+A*math.cos(k)*sa+B*math.sin(k)*ca) for k in np.linspace(0,2*math.pi,30)],fill=shade)
+    elif kind=="hump":
+        fa2=0.62+0.12*math.sin(t*1.8); ln=L*0.27; ca,sa=math.cos(fa2),math.sin(fa2); nx,ny=-sa,ca
+        def fp(k,side): w=L*.032*(1-k**1.6)+L*.004; return (px+L*.01+ca*ln*k+side*nx*w, py+sa*ln*k+side*ny*w)
+        pts=[fp(k,-1) for k in np.linspace(0,1,14)]+[fp(k,1) for k in np.linspace(1,0,14)]
+        d.polygon(pts,fill=(225,230,236,255))
+        for k in np.linspace(.15,.85,5):
+            bx,by=fp(k,-1); rr=L*.007; d.ellipse([bx-rr,by-rr,bx+rr,by+rr],fill=(150,158,170,255))
     else: d.polygon([(px-L*.02,py),(px+L*.03,py),(px+L*.03+math.cos(fa)*L*.13,py+math.sin(fa)*L*.13),(px-L*.01+math.cos(fa)*L*.13,py+math.sin(fa)*L*.11)],fill=shade)
     d.polygon(top+bot[::-1],fill=dark)
     if kind=="orca":
@@ -77,6 +88,15 @@ def _fish(kind,L,t,d,Wd,Hd):
         du=.74; dx,dy=x0+du*L,sp(du)-h(du)*.9; d.polygon([(dx-L*.025,dy+2),(dx+L*.012,dy-L*.025),(dx+L*.02,dy+2)],fill=dark)
         d.line([(x0+.01*L,sp(.01)+h(.01)*.1),(x0+.16*L,sp(.16)+h(.16)*.32)],fill=(25,40,60,255),width=int(L*.006))
         e=(x0+.17*L,sp(.17)+h(.17)*.05)
+    elif kind=="hump":
+        d.polygon(belly(0.0,0.6,lambda u:0.3+0.7*(u/0.6)**2),fill=light)
+        for g in range(6):
+            k=g/6; d.line([(x0+u*L,sp(u)+h(u)*(0.42+k*0.52)) for u in np.linspace(.03,.42,14)],fill=(150,160,175,255),width=max(1,int(L*.004)))
+        du=.66; dx,dy=x0+du*L,sp(du)-h(du)*.92; d.polygon([(dx-L*.04,dy+3),(dx-L*.005,dy-L*.03),(dx+L*.015,dy+3)],fill=dark)
+        for k in range(6):
+            u=0.02+k*0.025; kx,ky=x0+u*L,sp(u)-h(u)*0.75; rr=L*.007; d.ellipse([kx-rr,ky-rr,kx+rr,ky+rr],fill=(80,92,110,255))
+        d.line([(x0+.01*L,sp(.01)+h(.01)*.1),(x0+.17*L,sp(.17)+h(.17)*.3)],fill=(25,30,40,255),width=int(L*.006))
+        e=(x0+.19*L,sp(.19)+h(.19)*.05)
     elif kind=="sperm":
         for k in range(14):
             u=0.4+k*0.032; d.line([(x0+u*L,sp(u)-h(u)*.7),(x0+u*L+L*.01,sp(u)+h(u)*.6)],fill=(95,95,104,255),width=max(1,int(L*.004)))
@@ -85,7 +105,12 @@ def _fish(kind,L,t,d,Wd,Hd):
         for (a,b) in jaw[::2]: d.polygon([(a,b),(a+L*.008,b),(a+L*.004,b-L*.012)],fill=(240,240,235,255))
         for k in range(4): hx=x0+(0.62+k*0.06)*L; hy=sp(0.62+k*.06)-h(0.62+k*.06); d.ellipse([hx-L*.012,hy-L*.012,hx+L*.012,hy+L*.006],fill=dark)
         e=(x0+.31*L,sp(.31)+h(.31)*.2)
-    r=L*0.011; d.ellipse([e[0]-r,e[1]-r,e[0]+r,e[1]+r],fill=(5,5,8,255)); d.ellipse([e[0]-r*.2,e[1]-r*.7,e[0]+r*.35,e[1]-r*.2],fill=(255,255,255,255))
+    r=L*0.011
+    if TOON:
+        R2=r*2.3; d.ellipse([e[0]-R2,e[1]-R2,e[0]+R2,e[1]+R2],fill=(255,255,255,255),outline=(15,22,40,255),width=max(2,int(r*0.5)))
+        d.ellipse([e[0]-r*1.2+r*0.4,e[1]-r*1.2,e[0]+r*1.2+r*0.4,e[1]+r*1.2],fill=(5,5,8,255)); d.ellipse([e[0]+r*0.1,e[1]-r*0.9,e[0]+r*0.7,e[1]-r*0.3],fill=(255,255,255,255))
+    else:
+        d.ellipse([e[0]-r,e[1]-r,e[0]+r,e[1]+r],fill=(5,5,8,255)); d.ellipse([e[0]-r*.2,e[1]-r*.7,e[0]+r*.35,e[1]-r*.2],fill=(255,255,255,255))
 def _squid(L,t,d,Wd,Hd):
     cy=Hd*0.5; col=(205,80,62,255); dk=(160,55,45,255)
     hx=L*0.55  # head position; arms go left, mantle right
