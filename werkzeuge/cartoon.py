@@ -224,14 +224,14 @@ class Short:
             else:  # Sieger jagt Verlierer davon
                 a = (k - 0.35) / 0.65
                 place(img, lk, t * 2, 360 - a * 900, 860 + 30 * math.sin(t * 9), 380, flip=False)
-                place(img, wk, t, 760 - a * 420, 930 + bob(1), 640, flip=False, glow=(255, 215, 60, 120))
+                place(img, wk, t, 760 - a * 420, 930 + bob(1), 640, flip=False)
                 if wl.get("hit") and int(t * 3) % 2 == 0: text_c(d, wl["hit"], 640, 64, WHITE, 7, x=600)
         else:
             wn = (c["A"] if c["win"] == "A" else c["B"]); a = ease(p / 0.8)
             for cf in conf:
                 y = (cf[1] + p * 600) % (H + 100); x = cf[0] + 40 * math.sin(p * 3 + cf[3]); d.rectangle([x, y, x + 12, y + 22], fill=cf[2] + (255,))
             img = Image.alpha_composite(img, ov); ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
-            place(img, wn["kind"], t, W / 2, 920 + bob(0), int(420 + 220 * a), glow=(255, 215, 60, 170))
+            place(img, wn["kind"], t, W / 2, 920 + bob(0), int(420 + 220 * a))
             crown(d, W / 2, 700 - 40 * a, 100); s.scoreboard(d, t)
             text_c(d, "SIEGER", 250, int(76 * pop(p / 0.5)), WHITE, 9); text_c(d, wn["name"] + "!", 330, int(124 * pop((p - 0.15) / 0.6)), LBLUE, 11, maxw=1000)
             if p > 1.5: text_c(d, c.get("next", "Wer soll als Nächstes kämpfen?"), 1250, 46, WHITE, 6)
