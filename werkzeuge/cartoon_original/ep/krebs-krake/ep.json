@@ -1,0 +1,15 @@
+{"A": {"kind": "krebs", "name": "FANGSCHRECKENKREBS", "short": "KREBS", "col": "#7be495"},
+ "B": {"kind": "krake", "name": "KRAKE", "short": "KRAKE", "col": "#ff8a6b"},
+ "winner": "B",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: GRÖSSE", "point": "B", "len": [0.15, 1], "label": ["ca. 15 cm", "ca. 1 m"], "cue": [["v2", "^krebs"], ["v2", "^größer"]], "zoom": "A", "zoomText": "So klein!"},
+  {"type": "punch", "who": "A", "title": "RUNDE 2: SCHLAGKRAFT", "point": "A", "label": "über 80 km/h!", "cue": [["v3", "glas"]]},
+  {"type": "brain", "who": "B", "title": "RUNDE 3: KÖPFCHEN", "point": "B", "label": "Gläser öffnen!", "cue": [["v4", "^gläser|^glas"], ["v4", "^rätsel"]]}
+ ],
+ "fight": [
+  {"who": "A", "type": "punch", "cue": ["v5", "^schlägt"], "word": "BAMM!"},
+  {"who": "B", "type": "grab", "cue": ["v5", "^schnappt"], "word": "SCHNAPP!"},
+  {"who": "B", "type": "throw", "cue": ["v5", "^schleudert"], "word": "WUSCH!"}
+ ],
+ "fact": {"cue": ["v6", "^treffer"], "text": "Ein Treffer tut weh!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}

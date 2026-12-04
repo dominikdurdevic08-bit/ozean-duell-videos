@@ -1,0 +1,15 @@
+{"A": {"kind": "megalodon", "name": "MEGALODON", "short": "MEGALODON", "col": "#b9c8d8"},
+ "B": {"kind": "weisshai", "name": "WEISSER HAI", "short": "WEISSER HAI", "col": "#ff8a6b"},
+ "winner": "A",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "A", "len": [18, 6], "label": ["bis 18 m", "ca. 6 m"], "cue": [["v2", "achtzehn|^18"], ["v2", "^sechs|^6"]]},
+  {"type": "jaw", "who": "A", "prop": "gauge", "title": "RUNDE 2: BISS", "point": "A", "label": "Mega-Biss!", "cue": [["v3", "^stärksten"]]},
+  {"type": "extinct", "title": "RUNDE 3: ÜBERLEBEN", "point": "B", "label": ["AUSGESTORBEN", "LEBT HEUTE!"], "cue": [["v4", "^ausgestorben"], ["v4", "^heute"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "A", "type": "snap", "cue": ["v5", "^schnappt"], "word": "MEGA-BISS!"}
+ ],
+ "fact": {"cue": ["v6", "^überleben"], "text": "Überlebt hat: der Weiße Hai!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}

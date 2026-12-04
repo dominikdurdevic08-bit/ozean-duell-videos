@@ -1,0 +1,6 @@
+POTTWAL vs. RIESENKALMAR — third-party assets
+Voice: Chatterbox Multilingual TTS (Resemble AI, MIT), German; all lines cloned from one German take (voice/ref_de.wav), best of 3 per line; Perth watermark
+Captions timed with faster-whisper (MIT).
+Fonts: Lilita One, Fredoka — SIL Open Font License 1.1
+Samples (CC0): VS Chamber Orchestra: Community Edition, Versilian Community Sample Library (Versilian Studios)
+Rendering/audio tools: lemo-opuscar core (github.com/lemomo-ai/lemo-opuscar). Animals, backgrounds, effects, SFX: made in code.

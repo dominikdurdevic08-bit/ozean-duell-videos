@@ -1,0 +1,15 @@
+{"A": {"kind": "megalodon", "name": "MEGALODON", "short": "MEGALODON", "col": "#b9c8d8"},
+ "B": {"kind": "blauwal", "name": "BLAUWAL", "short": "BLAUWAL", "col": "#7fd3ff"},
+ "winner": "B",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "B", "len": [18, 30], "label": ["bis 18 m", "über 30 m"], "cue": [["v2", "achtzehn|^18"], ["v2", "dreißig|^30"]]},
+  {"type": "weigh", "title": "RUNDE 2: GEWICHT", "point": "B", "len": [18, 30], "label": ["50 t", "über 100 t"], "cue": [["v3", "fünfzig|^50"], ["v3", "hundert|^100"]]},
+  {"type": "jaw", "who": "A", "prop": "tooth", "title": "RUNDE 3: BISS", "point": "A", "label": "Zahn = Hand!", "cue": [["v4", "^hand"]]}
+ ],
+ "fight": [
+  {"who": "A", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "B", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "B", "type": "slap", "cue": ["v5", "^schwanz", "end", 0.2], "word": "KLATSCH!"}
+ ],
+ "fact": {"cue": ["v6", "^getroffen"], "text": "Nie getroffen!"},
+ "cta": {"cue": ["v6", "^wer$"]}}

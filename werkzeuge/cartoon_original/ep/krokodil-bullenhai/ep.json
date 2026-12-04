@@ -1,0 +1,15 @@
+{"A": {"kind": "krokodil", "name": "SALZWASSERKROKODIL", "short": "KROKODIL", "col": "#a8e06a"},
+ "B": {"kind": "bullenhai", "name": "BULLENHAI", "short": "BULLENHAI", "col": "#ff8a6b"},
+ "winner": "A",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "A", "len": [6, 3], "label": ["über 6 m", "ca. 3 m"], "cue": [["v2", "^sechs|^6"], ["v2", "^drei|^3"]]},
+  {"type": "jaw", "who": "A", "prop": "gauge", "title": "RUNDE 2: BISS", "point": "A", "label": "Stärkster Biss!", "cue": [["v3", "^stärksten"]]},
+  {"type": "race", "title": "RUNDE 3: TEMPO", "point": "B", "label": "SCHNELLER!", "cue": [["v4", "schneller"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "grab", "cue": ["v5", "^packt"], "word": "PACK!"},
+  {"who": "A", "type": "roll", "cue": ["v5", "^todesrolle|^rolle"], "word": "TODESROLLE!"}
+ ],
+ "fact": {"cue": ["v6", "^australien"], "text": "Echt beobachtet!"},
+ "cta": {"cue": ["v6", "^wer$"]}}

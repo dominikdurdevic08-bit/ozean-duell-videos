@@ -1,0 +1,5 @@
+out/
+ep/*/out/
+ep/*/voice/*_r[0-9].wav
+ep/*/build.log
+ep/*/*_nocover.mp4
