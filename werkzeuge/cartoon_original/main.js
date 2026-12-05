@@ -137,10 +137,39 @@ function pottwal(a) {
   const st = []; for (let i = 0; i < 6; i++) { const x = -.55 + i * .09; st.push(stroke([x, -.2], [x + .04, -.05], [x, .1])); }
   return { L, st, eyes: [[.44, .1, .07]], pjaw: a.open || 0 };
 }
-const MAKE = { megalodon, weisshai, bullenhai, blauwal, buckelwal, orca, krokodil, krebs, krake, pottwal };
-const BS = { megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, buckelwal: 245, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
-const TOP = { krokodil: -.35, krake: -1.0, krebs: -.6, orca: -.85, megalodon: -.75, weisshai: -.65, bullenhai: -.7 };                                       // crown height
-const HEAD = { krake: [.25, -.25], krebs: [.8, .1], krokodil: [.85, .02], pottwal: [.75, .05], orca: [.8, .05], blauwal: [.85, .05], buckelwal: [.85, .05] };   // where the face is (for close-ups)
+const hammerhai = (a, t) => {               // great hammerhead: brownish grey, tall sickle dorsal, the "hammer" head shown 3/4 with an eye on each tip
+  const S = shark(a, { body: '#8c8a7e', belly: '#f1efe6', fin: '#77756a' }, { thick: .9 });
+  S.L[0] = { p: smooth([[-.17, -.18], [-.06, -.5], [.0, -.8], [.1, -.45], [.25, -.19]]), c: '#77756a', out: 1 };
+  S.L.push({ p: smooth([[.84, -.38], [.93, -.42], [1.0, -.33], [.99, .05], [.94, .11], [.87, .07], [.86, -.12]]), c: '#8c8a7e', out: 1 });
+  S.eyes = [[.93, -.32, .055], [.95, .02, .042]];
+  return S;
+};
+function anglerfisch(a, t = 0) {            // deep-sea anglerfish: round dark body, underbite full of needle teeth, glowing lure on a rod
+  const C = { body: '#4a3a52', dark: '#2f2536', fin: '#62506e', lure: '#fff27a' }, amp = a.amp ?? .06, gl = .75 + .25 * Math.sin(t * 6) + (a.glow || 0);
+  const tip = [1.22 + Math.sin(t * 2) * .03, -.58 + Math.cos(t * 2) * .02];
+  const body = smooth(swing([[.98, .06], [.92, -.24], [.66, -.48], [.25, -.56], [-.15, -.46], [-.5, -.22], [-.64, -.04], [-.5, .2], [-.1, .42], [.35, .46], [.78, .32]], a.ph, amp));
+  const L = [{ p: ell(...tip, .3 * gl, .3 * gl), c: 'rgba(255,240,120,.25)' }, { p: ell(...tip, .17 * gl, .17 * gl), c: 'rgba(255,245,160,.35)' },
+    { p: smooth(swing([[-.58, -.06], [-.95, -.34], [-1.03, 0], [-.95, .34], [-.58, .08]], a.ph, amp)), c: C.fin, out: 1 },
+    { p: smooth([[.0, -.5], [-.22, -.66], [-.38, -.36]]), c: C.fin, out: 1 },
+    { p: tube([[.55, -.5], [.68, -.92], [1.0, -.92], tip], .022, .016), c: C.dark, out: 1 },
+    { p: body, c: C.body, out: 1 }];
+  for (const [x, y, r] of [[.1, -.3, .05], [-.2, -.2, .04], [.35, -.38, .035], [-.05, .1, .045], [.25, .25, .03]]) L.push({ p: ell(x, y, r, r * .8), c: C.dark, clip: body });
+  L.push({ p: smooth([[.05, .12], [-.2, .28], [-.12, .05]]), c: C.fin, out: 1 }, { p: ell(...tip, .075, .075), c: C.lure, out: 1 });
+  return { L, st: [], eyes: [[.6, -.22, .06]], jaw: { h: [.33, .14], up: [[.33, .12], [.68, .08], [.97, .03]], lt: [[.33, .14], [.7, .12], [1.04, .05]], lb: [[1.02, .2], [.72, .38], [.33, .33]], nu: 7, nl: 7, tl: .1, col: C.dark, max: .7, open: a.open || 0, closed: 1 } };
+}
+function fangzahnfisch(a) {                 // fangtooth: small, dark, big bony head, enormous fangs that never fit in the mouth
+  const C = { body: '#3d4257', head: '#565c78', fin: '#2c3042' }, amp = a.amp ?? .08;
+  const body = smooth(swing([[.96, .02], [.88, -.3], [.6, -.46], [.2, -.42], [-.3, -.25], [-.68, -.1], [-.74, 0], [-.68, .1], [-.3, .22], [.2, .36], [.6, .36], [.9, .2]], a.ph, amp));
+  const L = [{ p: smooth(swing([[-.66, -.06], [-1.0, -.36], [-.92, 0], [-1.0, .36], [-.66, .06]], a.ph, amp)), c: C.fin, out: 1 },
+    { p: smooth([[-.08, -.38], [-.3, -.56], [-.46, -.26]]), c: C.fin, out: 1 }, { p: body, c: C.body, out: 1 },
+    { p: ell(.58, -.04, .42, .44), c: C.head, clip: body }, { p: smooth([[.2, .3], [.0, .5], [-.05, .3]]), c: C.fin, out: 1 }];
+  const st = [stroke([.2, -.4], [.12, -.05], [.2, .34])]; for (let k = 0; k < 4; k++) { const x = -.05 - k * .14; st.push(stroke([x, -.3 + k * .05], [x - .06, 0], [x, .25 - k * .03])); }
+  return { L, st, eyes: [[.7, -.2, .07]], jaw: { h: [.45, .12], up: [[.45, .1], [.75, .06], [.97, .0]], lt: [[.45, .12], [.75, .1], [.95, .06]], lb: [[.93, .2], [.7, .32], [.45, .28]], nu: 4, nl: 3, tl: .2, col: C.head, max: .6, open: a.open || 0, closed: 1 } };
+}
+const MAKE = { hammerhai, anglerfisch, fangzahnfisch, megalodon, weisshai, bullenhai, blauwal, buckelwal, orca, krokodil, krebs, krake, pottwal };
+const BS = { hammerhai: 210, anglerfisch: 190, fangzahnfisch: 180, megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, buckelwal: 245, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
+const TOP = { hammerhai: -.85, anglerfisch: -1.05, fangzahnfisch: -.62, krokodil: -.35, krake: -1.0, krebs: -.6, orca: -.85, megalodon: -.75, weisshai: -.65, bullenhai: -.7 };                                       // crown height
+const HEAD = { hammerhai: [.88, -.12], anglerfisch: [.7, .1], fangzahnfisch: [.72, .1], krake: [.25, -.25], krebs: [.8, .1], krokodil: [.85, .02], pottwal: [.75, .05], orca: [.8, .05], blauwal: [.85, .05], buckelwal: [.85, .05] };   // where the face is (for close-ups)
 
 function pottwalJaw(open, lw) {
   const hx = .34, hy = .24, an = open * .55, c = Math.cos(an), sn = Math.sin(an);
@@ -219,8 +248,10 @@ function sparkle(x, y, r, t, k = 1) { g.save(); g.translate(x * s, y * s); g.rot
 // ———————————————— ocean background; depth 0 (bright) … 1 (dark) ————————————————
 const R0 = mulberry(7), DOTS = Array.from({ length: 46 }, () => [R0(), R0(), R0(), R0()]);
 const mixc = (c1, c2, k) => { const a = c1.match(/\w\w/g).map(h => parseInt(h, 16)), b = c2.match(/\w\w/g).map(h => parseInt(h, 16)); return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`; };
-const RIVER = EP.includes('krokodil');      // the crocodile episode plays in a murky river mouth
+const RIVER = EP.includes('krokodil');
+const DEEP = EP.includes('anglerfisch') || EP.includes('fangzahnfisch');   // deep-sea episodes stay dark      // the crocodile episode plays in a murky river mouth
 function background(t, depth, flowX = 0, speed = 0) {
+  if (DEEP) depth = .88 + depth * .12;
   const gr = g.createLinearGradient(0, 0, 0, H);
   if (RIVER) { gr.addColorStop(0, mixc('7fd3c0', '1f5a50', depth)); gr.addColorStop(.6, mixc('3a9a7c', '143c36', depth)); gr.addColorStop(1, mixc('2a6a4a', '0b2420', depth)); }
   else { gr.addColorStop(0, mixc('3fcff5', '123a78', depth)); gr.addColorStop(.6, mixc('1a7fd1', '0a1f4a', depth)); gr.addColorStop(1, mixc('0c3f86', '050d24', depth)); }
@@ -326,6 +357,19 @@ const ROUND = {
         g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(0, 0, 22, 0, TAU); g.fill(); g.lineWidth = 7; g.stroke(); g.restore(); if (t > ct[0]) pop(t, ct[0], 'MAX!', 540, 1100, 90, '#ff4f3f'); }
     }];
     return { cam, depth: .55, items: [[kind, x, y, sc, 1, p]], ui };
+  },
+  light(t, l, D, r, ct, P) {                        // deep sea: the lure lights up and little fish swim straight to it
+    const p = P[r.who], kind = KIND[r.who], on = ss(seg(t, ct[0] - .2, ct[0] + .3)), x = 360, y = 1080, sc = 230;
+    p.glow = on * (1.1 + .3 * Math.sin(t * 9)); p.ph = t * 3; p.amp = .04; p.look = 1; p.open = .55 * ss(seg(t, ct[0] + 1.2, ct[0] + 1.6));
+    const tip = [x + 1.22 * sc, y - .58 * sc];
+    const post = [() => { for (let q = 0; q < 3; q++) { const f = seg(t, ct[0] + .1 + q * .45, ct[0] + 1.6 + q * .45); if (f <= 0 || f >= 1) continue;
+      const fx = lerp(1180, tip[0] + 40, eio(f)), fy = lerp(640 + q * 140, tip[1] + 30, eio(f)) + Math.sin(t * 8 + q) * 10;
+      g.save(); g.translate(fx, fy); g.globalAlpha = 1 - seg(f, .85, 1); g.fillStyle = ['#ffb347', '#7be495', '#5ad1ff'][q]; g.strokeStyle = LINE; g.lineWidth = 5;
+      g.beginPath(); g.ellipse(0, 0, 34, 20, 0, 0, TAU); g.fill(); g.stroke(); g.beginPath(); g.moveTo(30, 0); g.lineTo(58, -18); g.lineTo(58, 18); g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = '#111'; g.beginPath(); g.arc(-16, -4, 5, 0, TAU); g.fill(); g.restore(); } }];
+    const ui = [() => { pop(t, ct[0], r.label, 540, 545, 84, '#fff27a');
+      if (t > ct[0]) for (let q = 0; q < 5; q++) { const an = q / 5 * TAU + t * 1.5; sparkle(tip[0] + Math.cos(an) * 120, tip[1] + Math.sin(an) * 110, 24, t + q, .7 + .3 * Math.sin(t * 6 + q)); } }];
+    return { cam: { x: 540, y: 960, z: 1 }, depth: .9, items: [[kind, x, y, sc, 1, p]], post, ui };
   },
   race(t, l, D, r, ct, P) {                         // side-scrolling race; the faster one overtakes on the cue word
     const fast = r.point, slow = fast === 'A' ? 'B' : 'A', t0 = t - l;
@@ -512,6 +556,7 @@ const EVR = []; CFG.rounds.forEach((r, i) => { const ct = r.cue.map((_, j) => C[
   if (r.type === 'weigh') { EVR.push({ t: Math.min(ct[0], t0 + .9), type: 'drop' }, { t: ct[1], type: 'drop' }, { t: ct[0], type: 'pop' }); }
   if (r.type === 'jaw') { [.8, 1.35, 1.9].map(c => t0 + c).filter(c => c < ct[0] - .4).forEach(c => EVR.push({ t: c, type: 'chomp' })); EVR.push({ t: ct[0] + .55, type: 'snap' }); EVR.push({ t: ct[0], type: 'pop' }); }
   if (r.type === 'race') { EVR.push({ t: t0 + .3, type: 'race', d: RT[i][1] - t0 }); EVR.push({ t: ct[0], type: 'zoom' }); }
+  if (r.type === 'light') EVR.push({ t: ct[0], type: 'bulb' });
   if (r.type === 'punch') EVR.push({ t: ct[0], type: 'crack' });
   if (r.type === 'brain') { EVR.push({ t: ct[0], type: 'lid' }); EVR.push({ t: ct[1], type: 'bulb' }); }
   if (r.type === 'extinct') { EVR.push({ t: ct[0], type: 'stamp' }); EVR.push({ t: ct[1], type: 'twinkle' }); }

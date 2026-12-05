@@ -1,0 +1,15 @@
+{"A": {"kind": "orca", "name": "ORCA", "short": "ORCA", "col": "#e8eef5"},
+ "B": {"kind": "weisshai", "name": "WEISSER HAI", "short": "WEISSER HAI", "col": "#ff8a6b"},
+ "winner": "A",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "A", "len": [9, 6], "label": ["bis 9 m", "ca. 6 m"], "cue": [["v2", "^neun|^9"], ["v2", "^sechs|^6"]]},
+  {"type": "jaw", "who": "B", "prop": "gauge", "title": "RUNDE 2: BISS", "point": "B", "label": "Mega-Biss!", "cue": [["v3", "^stärksten"]]},
+  {"type": "weigh", "title": "RUNDE 3: GEWICHT", "point": "A", "len": [9, 6], "label": ["bis 10 t", "ca. 2 t"], "cue": [["v4", "^zehn|^10"], ["v4", "^zwei|^2"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "A", "type": "roll", "cue": ["v5", "^dreht"], "word": "AUF DEN RÜCKEN!"}
+ ],
+ "fact": {"cue": ["v6", "^flüchten"], "text": "Haie flüchten!", "show": 3},
+ "cta": {"cue": ["v6", "^wer$"]}}

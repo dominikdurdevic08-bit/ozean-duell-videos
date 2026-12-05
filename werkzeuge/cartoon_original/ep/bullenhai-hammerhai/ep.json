@@ -1,0 +1,15 @@
+{"A": {"kind": "bullenhai", "name": "BULLENHAI", "short": "BULLENHAI", "col": "#ff8a6b"},
+ "B": {"kind": "hammerhai", "name": "HAMMERHAI", "short": "HAMMERHAI", "col": "#c9e86a"},
+ "winner": "B",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "B", "len": [3, 6], "label": ["ca. 3 m", "bis 6 m"], "cue": [["v2", "^drei|^3"], ["v2", "^sechs|^6"]]},
+  {"type": "jaw", "who": "A", "prop": "gauge", "title": "RUNDE 2: BISS", "point": "A", "label": "Krasser Biss!", "cue": [["v3", "^stärksten"]]},
+  {"type": "weigh", "title": "RUNDE 3: GEWICHT", "point": "B", "len": [3, 6], "label": ["ca. 200 kg", "bis 500 kg"], "cue": [["v4", "^zweihundert|^200"], ["v4", "^fünfhundert|^500"]]}
+ ],
+ "fight": [
+  {"who": "A", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "B", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "B", "type": "slap", "cue": ["v5", "^schwanzflosse"], "word": "KLATSCH!"}
+ ],
+ "fact": {"cue": ["v6", "^amazonas"], "text": "4000 km flussaufwärts!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}

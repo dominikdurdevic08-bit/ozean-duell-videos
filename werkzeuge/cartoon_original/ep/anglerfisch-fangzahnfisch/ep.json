@@ -1,0 +1,15 @@
+{"A": {"kind": "anglerfisch", "name": "ANGLERFISCH", "short": "ANGLERFISCH", "col": "#fff27a"},
+ "B": {"kind": "fangzahnfisch", "name": "FANGZAHNFISCH", "short": "FANGZAHN", "col": "#ff8a6b"},
+ "winner": "A",
+ "rounds": [
+  {"type": "jaw", "who": "B", "prop": "gauge", "title": "RUNDE 1: ZÄHNE", "point": "B", "label": "Längste Zähne!", "cue": [["v2", "^längsten"]]},
+  {"type": "light", "who": "A", "title": "RUNDE 2: LICHT", "point": "A", "label": "Leuchtende Angel!", "cue": [["v3", "^leuchtenden"]]},
+  {"type": "jaw", "who": "A", "title": "RUNDE 3: RIESENMAUL", "point": "A", "label": "Schluckt Riesen-Beute!", "cue": [["v4", "^größer"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "grab", "cue": ["v5", "^schnappt"], "word": "SCHNAPP!"},
+  {"who": "A", "type": "snap", "cue": ["v5", "^verschluckt"], "word": "GULP!"}
+ ],
+ "fact": {"cue": ["v6", "^bakterien"], "text": "Licht von Bakterien!"},
+ "cta": {"cue": ["v6", "^wer$"]}}

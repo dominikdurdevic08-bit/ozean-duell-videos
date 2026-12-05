@@ -1,0 +1,15 @@
+{"A": {"kind": "weisshai", "name": "WEISSER HAI", "short": "WEISSER HAI", "col": "#ff8a6b"},
+ "B": {"kind": "hammerhai", "name": "HAMMERHAI", "short": "HAMMERHAI", "col": "#c9e86a"},
+ "winner": "A",
+ "rounds": [
+  {"type": "weigh", "title": "RUNDE 1: GEWICHT", "point": "A", "len": [2, 0.5], "label": ["bis 2 t", "ca. 0,5 t"], "cue": [["v2", "^zwei|^2"], ["v2", "^halbe"]]},
+  {"type": "race", "title": "RUNDE 2: WENDIGKEIT", "point": "B", "label": "WENDIG!", "cue": [["v3", "^wendiger"]]},
+  {"type": "jaw", "who": "A", "prop": "gauge", "title": "RUNDE 3: BISS", "point": "A", "label": "Mega-Biss!", "cue": [["v4", "^stärksten"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "A", "type": "snap", "cue": ["v5", "^schnappt"], "word": "MEGA-BISS!"}
+ ],
+ "fact": {"cue": ["v6", "^stachelrochen"], "text": "Jagt Stachelrochen!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}
