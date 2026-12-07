@@ -1,0 +1,15 @@
+{"A": {"kind": "pottwal", "name": "POTTWAL", "short": "POTTWAL", "col": "#7fd3ff"},
+ "B": {"kind": "megalodon", "name": "MEGALODON", "short": "MEGALODON", "col": "#b9c8d8"},
+ "winner": "B",
+ "rounds": [
+  {"type": "brain", "who": "A", "title": "RUNDE 1: KÖPFCHEN", "point": "A", "label": "Größtes Gehirn!", "cue": [["v2", "^gehirn"], ["v2", "^acht"]]},
+  {"type": "jaw", "who": "B", "prop": "gauge", "title": "RUNDE 2: BISS", "point": "B", "label": "Mega-Biss!", "cue": [["v3", "^stärksten"]]},
+  {"type": "extinct", "title": "RUNDE 3: ÜBERLEBEN", "point": "A", "label": ["LEBT HEUTE!", "AUSGESTORBEN"], "cue": [["v4", "^ausgestorben"], ["v4", "^heute"]]}
+ ],
+ "fight": [
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "KOPFNUSS!"},
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "B", "type": "snap", "cue": ["v5", "^schnappt"], "word": "MEGA-BISS!"}
+ ],
+ "fact": {"cue": ["v6", "^walknochen"], "text": "Bissspuren an Walknochen!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}

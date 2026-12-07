@@ -1,0 +1,15 @@
+{"A": {"kind": "krokodil", "name": "SALZWASSERKROKODIL", "short": "KROKODIL", "col": "#a8e06a"},
+ "B": {"kind": "weisshai", "name": "WEISSER HAI", "short": "WEISSER HAI", "col": "#ff8a6b"},
+ "winner": "B",
+ "rounds": [
+  {"type": "jaw", "who": "A", "prop": "gauge", "title": "RUNDE 1: BISS", "point": "A", "label": "Stärkster Biss!", "cue": [["v2", "^stärksten"]]},
+  {"type": "weigh", "title": "RUNDE 2: GEWICHT", "point": "B", "len": [6, 6], "label": ["bis 1 t", "bis 2 t"], "cue": [["v3", "^eine$|^1"], ["v3", "^tonnen"]]},
+  {"type": "race", "title": "RUNDE 3: TEMPO", "point": "B", "label": "SCHNELLER!", "cue": [["v4", "schneller"]]}
+ ],
+ "fight": [
+  {"who": "A", "type": "grab", "cue": ["v5", "^packt"], "word": "PACK!"},
+  {"who": "B", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "B", "type": "snap", "cue": ["v5", "^schnappt"], "word": "HAPS!"}
+ ],
+ "fact": {"cue": ["v6", "^fluss"], "text": "Im Fluss: Krokodil!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}

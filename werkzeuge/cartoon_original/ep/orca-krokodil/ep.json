@@ -1,0 +1,15 @@
+{"A": {"kind": "orca", "name": "ORCA", "short": "ORCA", "col": "#e8eef5"},
+ "B": {"kind": "krokodil", "name": "SALZWASSERKROKODIL", "short": "KROKODIL", "col": "#a8e06a"},
+ "winner": "A",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "A", "len": [9, 6], "label": ["bis 9 m", "über 6 m"], "cue": [["v2", "^neun|^9"], ["v2", "^sechs|^6"]]},
+  {"type": "jaw", "who": "B", "prop": "gauge", "title": "RUNDE 2: BISS", "point": "B", "label": "Stärkster Biss!", "cue": [["v3", "^stärksten"]]},
+  {"type": "brain", "who": "A", "title": "RUNDE 3: KÖPFCHEN", "point": "A", "label": "Jagt im Team!", "cue": [["v4", "^team"], ["v4", "^jagdtricks|^tricks"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "grab", "cue": ["v5", "^packt"], "word": "PACK!"},
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "A", "type": "slap", "cue": ["v5", "^schwanz", "end", 0.2], "word": "KLATSCH!"}
+ ],
+ "fact": {"cue": ["v6", "^ozeanen"], "text": "In allen Ozeanen!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}
