@@ -1,0 +1,120 @@
+{
+ "A": {
+  "kind": "tigerhai",
+  "name": "TIGERHAI",
+  "short": "TIGERHAI",
+  "col": "#e8c46a"
+ },
+ "B": {
+  "kind": "bullenhai",
+  "name": "BULLENHAI",
+  "short": "BULLENHAI",
+  "col": "#ff8a6b"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    5,
+    3
+   ],
+   "label": [
+    "bis 5 m",
+    "ca. 3 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "^fünf|^5"
+    ],
+    [
+     "v2",
+     "^drei|^3"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 2: GEWICHT",
+   "point": "A",
+   "len": [
+    5,
+    3
+   ],
+   "label": [
+    "fast 1 t",
+    "ca. 300 kg"
+   ],
+   "cue": [
+    [
+     "v3",
+     "^tonne"
+    ],
+    [
+     "v3",
+     "dreihundert|^300"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 3: BISS",
+   "point": "B",
+   "label": "Stärkster Hai-Biss!",
+   "cue": [
+    [
+     "v4",
+     "^stärksten"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "snap",
+   "cue": [
+    "v5",
+    "^schnappt"
+   ],
+   "word": "SÄGE-BISS!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^flüsse"
+  ],
+  "text": "Lebt auch in Flüssen!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

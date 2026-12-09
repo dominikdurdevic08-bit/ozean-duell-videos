@@ -1,0 +1,125 @@
+{
+ "A": {
+  "kind": "blauwal",
+  "name": "BLAUWAL",
+  "short": "BLAUWAL",
+  "col": "#7fd3ff"
+ },
+ "B": {
+  "kind": "pottwal",
+  "name": "POTTWAL",
+  "short": "POTTWAL",
+  "col": "#c9b8ff"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    30,
+    18
+   ],
+   "label": [
+    "bis 30 m",
+    "bis 18 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "dreißig|^30"
+    ],
+    [
+     "v2",
+     "achtzehn|^18"
+    ]
+   ]
+  },
+  {
+   "type": "brain",
+   "who": "B",
+   "title": "RUNDE 2: KÖPFCHEN",
+   "point": "B",
+   "label": "Größtes Gehirn!",
+   "cue": [
+    [
+     "v3",
+     "^gehirn"
+    ],
+    [
+     "v3",
+     "^acht"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "A",
+   "len": [
+    30,
+    18
+   ],
+   "label": [
+    "über 100 t",
+    "ca. 50 t"
+   ],
+   "cue": [
+    [
+     "v4",
+     "hundert|^100"
+    ],
+    [
+     "v4",
+     "fünfzig|^50"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "slap",
+   "cue": [
+    "v5",
+    "^schwanz",
+    "end",
+    0.2
+   ],
+   "word": "KLATSCH!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^kilometer"
+  ],
+  "text": "Über 2 km tief!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

@@ -19,7 +19,7 @@ Das ist **nicht** `cartoon.py`, sondern eine eigene Pipeline.
 ## Dateien
 - `cartoon_original.py`: Startskript mit den Befehlen `stimme`, `bauen`, `titel` und `liste`.
 - `cartoon_original/main.js`: Die Zeichen-Engine (Canvas 2D).
-  - **Alle Tier-Grafiken sind dort als Code gezeichnet**, es gibt keine Bilddateien: megalodon, weisshai, bullenhai, blauwal, orca, krokodil, krebs (Fangschreckenkrebs), krake, pottwal.
+  - **Alle Tier-Grafiken sind dort als Code gezeichnet**, es gibt keine Bilddateien: megalodon, weisshai, bullenhai, tigerhai, hammerhai, anglerfisch, fangzahnfisch, blauwal, buckelwal, orca, krokodil, krebs (Fangschreckenkrebs), krake, pottwal.
   - Hintergrund, Runden (size, weigh, jaw, race, punch, brain, extinct), Kampf, Sieger, Anzeigetafel, Untertitel und Titelbild (`?cover=1`) stecken ebenfalls dort.
 - `cartoon_original/index.html`: Seite, die `main.js` lädt (`?ep=<episode>`).
 - `cartoon_original/fonts/`: Schriften Lilita One und Fredoka (SIL Open Font License, siehe `OFL.md`).

@@ -1,0 +1,120 @@
+{
+ "A": {
+  "kind": "tigerhai",
+  "name": "TIGERHAI",
+  "short": "TIGERHAI",
+  "col": "#e8c46a"
+ },
+ "B": {
+  "kind": "weisshai",
+  "name": "WEISSER HAI",
+  "short": "WEISSER HAI",
+  "col": "#ff8a6b"
+ },
+ "winner": "B",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "B",
+   "len": [
+    5,
+    6
+   ],
+   "label": [
+    "bis 5 m",
+    "ca. 6 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "^fünf|^5"
+    ],
+    [
+     "v2",
+     "^sechs|^6"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "A",
+   "prop": "gauge",
+   "title": "RUNDE 2: ZÄHNE",
+   "point": "A",
+   "label": "Knackt Panzer!",
+   "cue": [
+    [
+     "v3",
+     "^panzer"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "B",
+   "len": [
+    5,
+    6
+   ],
+   "label": [
+    "fast 1 t",
+    "bis 2 t"
+   ],
+   "cue": [
+    [
+     "v4",
+     "^tonne"
+    ],
+    [
+     "v4",
+     "^zwei|^2"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "A",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "B",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "B",
+   "type": "snap",
+   "cue": [
+    "v5",
+    "^schnappt"
+   ],
+   "word": "MEGA-BISS!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^nummernschilder"
+  ],
+  "text": "Nummernschilder im Magen!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

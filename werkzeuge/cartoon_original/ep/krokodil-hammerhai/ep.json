@@ -1,0 +1,109 @@
+{
+ "A": {
+  "kind": "krokodil",
+  "name": "SALZWASSERKROKODIL",
+  "short": "KROKODIL",
+  "col": "#a8e06a"
+ },
+ "B": {
+  "kind": "hammerhai",
+  "name": "HAMMERHAI",
+  "short": "HAMMERHAI",
+  "col": "#c9e86a"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "weigh",
+   "title": "RUNDE 1: GEWICHT",
+   "point": "A",
+   "len": [
+    1,
+    0.5
+   ],
+   "label": [
+    "bis 1 t",
+    "ca. 0,5 t"
+   ],
+   "cue": [
+    [
+     "v2",
+     "^tonne"
+    ],
+    [
+     "v2",
+     "^halbe"
+    ]
+   ]
+  },
+  {
+   "type": "race",
+   "title": "RUNDE 2: WENDIGKEIT",
+   "point": "B",
+   "label": "WENDIG!",
+   "cue": [
+    [
+     "v3",
+     "^wendiger"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "A",
+   "prop": "gauge",
+   "title": "RUNDE 3: BISS",
+   "point": "A",
+   "label": "Stärkster Biss!",
+   "cue": [
+    [
+     "v4",
+     "^stärksten"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "grab",
+   "cue": [
+    "v5",
+    "^packt"
+   ],
+   "word": "PACK!"
+  },
+  {
+   "who": "A",
+   "type": "roll",
+   "cue": [
+    "v5",
+    "^todesrolle|^rolle"
+   ],
+   "word": "TODESROLLE!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^gleichzeitig"
+  ],
+  "text": "Sieht oben und unten!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

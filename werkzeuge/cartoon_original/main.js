@@ -35,6 +35,7 @@ function shark(a, P, o = {}) {
     { p: body, c: P.body, out: 1 },
     { p: smooth(swing([[.96, .04], [.6, .13], [0, .19], [-.5, .1], [-.3, .05], [.2, .06], [.7, 0]], a.ph, a.amp ?? .1).map(Y)), c: P.belly, clip: body },
     { p: smooth([[.36, .16], [.08, .52], [.0, .52], [.18, .18]].map(Y)), c: P.fin, out: 1 }];
+  if (o.stripes) for (const sx of [.25, .1, -.05, -.2, -.35, -.5, -.63]) L.splice(4, 0, { p: smooth(swing([[sx, -.3], [sx + .05, -.3], [sx + .02, -.02], [sx - .03, -.02]], a.ph, a.amp ?? .1).map(Y)), c: P.stripe, clip: body });
   const st = []; for (const gx of [.36, .41, .46, .51]) st.push(stroke(Y([gx, -.09]), Y([gx + .03, 0]), Y([gx, .08])));
   if (o.scars) for (const [x, y] of [[.1, -.12], [-.2, -.08], [.25, -.02]]) st.push(stroke(Y([x, y]), Y([x + .05, y + .02]), Y([x + .1, y + .01])));
   const tl = .065 * (o.teeth || 1);
@@ -42,6 +43,7 @@ function shark(a, P, o = {}) {
 }
 const megalodon = a => shark(a, { body: '#566a82', belly: '#e9eef3', fin: '#4a5c73' }, { thick: 1.2, teeth: 1.5, scars: 1 });
 const weisshai = a => shark(a, { body: '#8296ab', belly: '#f4f6f8', fin: '#71859a' }, { thick: .95 });
+const tigerhai = a => shark(a, { body: '#7f8a78', belly: '#efece0', fin: '#6d7766', stripe: '#3f4a3c' }, { thick: 1.05, blunt: 1, stripes: 1 });
 const bullenhai = a => shark(a, { body: '#8a9296', belly: '#f1efe6', fin: '#788086' }, { thick: 1.12, blunt: 1 });
 
 function blauwal(a) {
@@ -166,8 +168,8 @@ function fangzahnfisch(a) {                 // fangtooth: small, dark, big bony 
   const st = [stroke([.2, -.4], [.12, -.05], [.2, .34])]; for (let k = 0; k < 4; k++) { const x = -.05 - k * .14; st.push(stroke([x, -.3 + k * .05], [x - .06, 0], [x, .25 - k * .03])); }
   return { L, st, eyes: [[.7, -.2, .07]], jaw: { h: [.45, .12], up: [[.45, .1], [.75, .06], [.97, .0]], lt: [[.45, .12], [.75, .1], [.95, .06]], lb: [[.93, .2], [.7, .32], [.45, .28]], nu: 4, nl: 3, tl: .2, col: C.head, max: .6, open: a.open || 0, closed: 1 } };
 }
-const MAKE = { hammerhai, anglerfisch, fangzahnfisch, megalodon, weisshai, bullenhai, blauwal, buckelwal, orca, krokodil, krebs, krake, pottwal };
-const BS = { hammerhai: 210, anglerfisch: 190, fangzahnfisch: 180, megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, buckelwal: 245, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
+const MAKE = { tigerhai, hammerhai, anglerfisch, fangzahnfisch, megalodon, weisshai, bullenhai, blauwal, buckelwal, orca, krokodil, krebs, krake, pottwal };
+const BS = { tigerhai: 210, hammerhai: 210, anglerfisch: 190, fangzahnfisch: 180, megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, buckelwal: 245, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
 const TOP = { hammerhai: -.85, anglerfisch: -1.05, fangzahnfisch: -.62, krokodil: -.35, krake: -1.0, krebs: -.6, orca: -.85, megalodon: -.75, weisshai: -.65, bullenhai: -.7 };                                       // crown height
 const HEAD = { hammerhai: [.88, -.12], anglerfisch: [.7, .1], fangzahnfisch: [.72, .1], krake: [.25, -.25], krebs: [.8, .1], krokodil: [.85, .02], pottwal: [.75, .05], orca: [.8, .05], blauwal: [.85, .05], buckelwal: [.85, .05] };   // where the face is (for close-ups)
 
