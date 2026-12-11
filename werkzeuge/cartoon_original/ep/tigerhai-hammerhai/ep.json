@@ -1,0 +1,15 @@
+{"A": {"kind": "tigerhai", "name": "TIGERHAI", "short": "TIGERHAI", "col": "#e8c46a"},
+ "B": {"kind": "hammerhai", "name": "HAMMERHAI", "short": "HAMMERHAI", "col": "#8adfc0"},
+ "winner": "A",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "B", "len": [5, 6], "label": ["bis 5 m", "bis 6 m"], "cue": [["v2", "^fünf|^5"], ["v2", "^sechs|^6"]]},
+  {"type": "weigh", "title": "RUNDE 2: GEWICHT", "point": "A", "len": [5, 6], "label": ["fast 1 t", "ca. 500 kg"], "cue": [["v3", "^tonne"], ["v3", "fünfhundert|^500"]]},
+  {"type": "jaw", "who": "A", "prop": "gauge", "title": "RUNDE 3: BISS", "point": "A", "label": "Sägezähne schneiden durch alles!", "cue": [["v4", "^sägezähne"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "ram", "cue": ["v5", "^rammt"], "word": "KOPFSTOSS!"},
+  {"who": "A", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "snap", "cue": ["v5", "^schnappt"], "word": "SÄGE-BISS!"}
+ ],
+ "fact": {"cue": ["v6", "^frisst"], "text": "Frisst Stachelrochen, Gift scheint ihm egal zu sein!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}

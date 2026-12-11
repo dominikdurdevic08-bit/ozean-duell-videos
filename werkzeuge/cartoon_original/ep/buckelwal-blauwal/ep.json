@@ -1,0 +1,15 @@
+{"A": {"kind": "buckelwal", "name": "BUCKELWAL", "short": "BUCKELWAL", "col": "#7fd3ff"},
+ "B": {"kind": "blauwal", "name": "BLAUWAL", "short": "BLAUWAL", "col": "#4aa7e0"},
+ "winner": "B",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "B", "len": [16, 30], "label": ["bis 16 m", "bis 30 m"], "cue": [["v2", "sechzehn|^16"], ["v2", "dreißig|^30"]]},
+  {"type": "weigh", "title": "RUNDE 2: GEWICHT", "point": "B", "len": [16, 30], "label": ["über 30 t", "über 100 t"], "cue": [["v3", "dreißig|^30"], ["v3", "hundert|^100"]]},
+  {"type": "punch", "who": "A", "title": "RUNDE 3: FLOSSENSCHLAG", "point": "A", "label": "Längste Flossen aller Wale!", "cue": [["v4", "^flossen"]]}
+ ],
+ "fight": [
+  {"who": "A", "type": "slap", "cue": ["v5", "^schlägt"], "word": "FLOSSEN-SCHLAG!"},
+  {"who": "B", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "B", "type": "roll", "cue": ["v5", "^rollt", "end", 0.2], "word": "WELLEN-ROLLE!"}
+ ],
+ "fact": {"cue": ["v6", "^längsten"], "text": "Hat die längsten Flossen aller Wale!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}

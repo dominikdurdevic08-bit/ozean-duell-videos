@@ -1,0 +1,15 @@
+{"A": {"kind": "megalodon", "name": "MEGALODON", "short": "MEGALODON", "col": "#b9c8d8"},
+ "B": {"kind": "hammerhai", "name": "HAMMERHAI", "short": "HAMMERHAI", "col": "#8adfc0"},
+ "winner": "A",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "A", "len": [18, 6], "label": ["bis 18 m", "bis 6 m"], "cue": [["v2", "achtzehn|^18"], ["v2", "^sechs|^6"]]},
+  {"type": "weigh", "title": "RUNDE 2: GEWICHT", "point": "A", "len": [18, 6], "label": ["geschätzt 50 t", "ca. 500 kg"], "cue": [["v3", "fünfzig|^50"], ["v3", "fünfhundert|^500"]]},
+  {"type": "extinct", "title": "RUNDE 3: ÜBERLEBEN", "point": "B", "label": ["AUSGESTORBEN", "LEBT HEUTE!"], "cue": [["v4", "^ausgestorben"], ["v4", "^heute"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "RAMM!"},
+  {"who": "A", "type": "snap", "cue": ["v5", "^schnappt"], "word": "MEGA-BISS!"}
+ ],
+ "fact": {"cue": ["v6", "^sieht"], "text": "Sieht gleichzeitig nach oben und unten!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}}
