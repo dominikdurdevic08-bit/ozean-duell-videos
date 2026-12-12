@@ -1,0 +1,120 @@
+{
+ "A": {
+  "kind": "weisshai",
+  "name": "WEISSER HAI",
+  "short": "WEISSER HAI",
+  "col": "#ff8a6b"
+ },
+ "B": {
+  "kind": "bullenhai",
+  "name": "BULLENHAI",
+  "short": "BULLENHAI",
+  "col": "#8adfc0"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    6,
+    3
+   ],
+   "label": [
+    "ca. 6 m",
+    "ca. 3 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "^sechs|^6"
+    ],
+    [
+     "v2",
+     "^drei|^3"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 2: BISS",
+   "point": "B",
+   "label": "Stärkster Biss für seine Größe!",
+   "cue": [
+    [
+     "v3",
+     "^stärksten"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "A",
+   "len": [
+    6,
+    3
+   ],
+   "label": [
+    "bis 2 t",
+    "ca. 300 kg"
+   ],
+   "cue": [
+    [
+     "v4",
+     "^zwei|^2"
+    ],
+    [
+     "v4",
+     "dreihundert|^300"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "snap",
+   "cue": [
+    "v5",
+    "^schnappt"
+   ],
+   "word": "HAPS!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^flüsse"
+  ],
+  "text": "Schwimmt weit die Flüsse hinauf!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

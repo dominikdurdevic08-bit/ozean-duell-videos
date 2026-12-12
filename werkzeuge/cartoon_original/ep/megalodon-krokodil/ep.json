@@ -1,0 +1,120 @@
+{
+ "A": {
+  "kind": "megalodon",
+  "name": "MEGALODON",
+  "short": "MEGALODON",
+  "col": "#b9c8d8"
+ },
+ "B": {
+  "kind": "krokodil",
+  "name": "SALZWASSERKROKODIL",
+  "short": "KROKODIL",
+  "col": "#a8e06a"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    18,
+    6
+   ],
+   "label": [
+    "bis 18 m",
+    "bis 6 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "achtzehn|^18"
+    ],
+    [
+     "v2",
+     "^sechs|^6"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 2: BISS",
+   "point": "B",
+   "label": "Stärkster gemessener Biss!",
+   "cue": [
+    [
+     "v3",
+     "^stärksten"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "A",
+   "len": [
+    18,
+    6
+   ],
+   "label": [
+    "ca. 50 t",
+    "bis 1 t"
+   ],
+   "cue": [
+    [
+     "v4",
+     "fünfzig|^50"
+    ],
+    [
+     "v4",
+     "^eine$|^1"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "grab",
+   "cue": [
+    "v5",
+    "^packt"
+   ],
+   "word": "PACK!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "snap",
+   "cue": [
+    "v5",
+    "^schnappt"
+   ],
+   "word": "MEGA-BISS!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^ausgestorben"
+  ],
+  "text": "Megalodon: ausgestorben!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

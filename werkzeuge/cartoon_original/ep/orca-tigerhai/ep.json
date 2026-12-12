@@ -1,0 +1,114 @@
+{
+ "A": {
+  "kind": "orca",
+  "name": "ORCA",
+  "short": "ORCA",
+  "col": "#e8eef5"
+ },
+ "B": {
+  "kind": "tigerhai",
+  "name": "TIGERHAI",
+  "short": "TIGERHAI",
+  "col": "#e8c46a"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    9,
+    5
+   ],
+   "label": [
+    "bis 9 m",
+    "bis 5 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "^neun|^9"
+    ],
+    [
+     "v2",
+     "^fünf|^5"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 2: BISS",
+   "point": "B",
+   "label": "Knackt Schildkrötenpanzer!",
+   "cue": [
+    [
+     "v3",
+     "^schildkrötenpanzer"
+    ]
+   ]
+  },
+  {
+   "type": "brain",
+   "who": "A",
+   "title": "RUNDE 3: KÖPFCHEN",
+   "point": "A",
+   "label": "Dreht Haie auf den Rücken!",
+   "cue": [
+    [
+     "v4",
+     "^team"
+    ],
+    [
+     "v4",
+     "^rücken"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "roll",
+   "cue": [
+    "v5",
+    "^dreht"
+   ],
+   "word": "AUF DEN RÜCKEN!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^starre"
+  ],
+  "text": "Auf dem Rücken: Hai erstarrt!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}
