@@ -1,0 +1,120 @@
+{
+ "A": {
+  "kind": "orca",
+  "name": "ORCA",
+  "short": "ORCA",
+  "col": "#e8eef5"
+ },
+ "B": {
+  "kind": "blauwal",
+  "name": "BLAUWAL",
+  "short": "BLAUWAL",
+  "col": "#7fd3ff"
+ },
+ "winner": "B",
+ "rounds": [
+  {
+   "type": "race",
+   "title": "RUNDE 1: TEMPO",
+   "point": "A",
+   "label": "TURBO!",
+   "cue": [
+    [
+     "v2",
+     "überholt"
+    ]
+   ]
+  },
+  {
+   "type": "size",
+   "title": "RUNDE 2: GRÖSSE",
+   "point": "B",
+   "len": [
+    9,
+    30
+   ],
+   "label": [
+    "bis 9 m",
+    "bis 30 m"
+   ],
+   "cue": [
+    [
+     "v3",
+     "^neun|^9"
+    ],
+    [
+     "v3",
+     "dreißig|^30"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "B",
+   "len": [
+    9,
+    30
+   ],
+   "label": [
+    "bis 10 t",
+    "über 100 t"
+   ],
+   "cue": [
+    [
+     "v4",
+     "^zehn|^10"
+    ],
+    [
+     "v4",
+     "hundert|^100"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "A",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "B",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "B",
+   "type": "slap",
+   "cue": [
+    "v5",
+    "^schwanzflosse",
+    "end",
+    0.2
+   ],
+   "word": "FLOSSEN-SCHLAG!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^rudel"
+  ],
+  "text": "Im Rudel: echt passiert!",
+  "show": 3
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}
