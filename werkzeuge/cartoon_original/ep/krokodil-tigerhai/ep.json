@@ -1,0 +1,108 @@
+{
+ "A": {
+  "kind": "krokodil",
+  "name": "SALZWASSERKROKODIL",
+  "short": "KROKODIL",
+  "col": "#a8e06a"
+ },
+ "B": {
+  "kind": "tigerhai",
+  "name": "TIGERHAI",
+  "short": "TIGERHAI",
+  "col": "#e8c46a"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    6,
+    5
+   ],
+   "label": [
+    "über 6 m",
+    "bis 5 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "^sechs|^6"
+    ],
+    [
+     "v2",
+     "^fünf|^5"
+    ]
+   ]
+  },
+  {
+   "type": "race",
+   "title": "RUNDE 2: TEMPO",
+   "point": "B",
+   "label": "SCHNELLER!",
+   "cue": [
+    [
+     "v3",
+     "schneller"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "A",
+   "prop": "gauge",
+   "title": "RUNDE 3: BISS",
+   "point": "A",
+   "label": "Stärkster Biss!",
+   "cue": [
+    [
+     "v4",
+     "^stärksten"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "grab",
+   "cue": [
+    "v5",
+    "^packt"
+   ],
+   "word": "PACK!"
+  },
+  {
+   "who": "A",
+   "type": "roll",
+   "cue": [
+    "v5",
+    "^todesrolle|^rolle"
+   ],
+   "word": "TODESROLLE!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^fünfhundert|^500"
+  ],
+  "text": "Über 500 km durchs Meer!"
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}
