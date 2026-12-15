@@ -1,0 +1,112 @@
+{
+ "A": {
+  "kind": "megalodon",
+  "name": "MEGALODON",
+  "short": "MEGALODON",
+  "col": "#b9c8d8"
+ },
+ "B": {
+  "kind": "buckelwal",
+  "name": "BUCKELWAL",
+  "short": "BUCKELWAL",
+  "col": "#7fd3ff"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    18,
+    16
+   ],
+   "label": [
+    "bis 18 m",
+    "bis 16 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "achtzehn|^18"
+    ],
+    [
+     "v2",
+     "sechzehn|^16"
+    ]
+   ]
+  },
+  {
+   "type": "punch",
+   "who": "B",
+   "title": "RUNDE 2: FLOSSENSCHLAG",
+   "point": "B",
+   "label": "Längste Flossen aller Wale!",
+   "cue": [
+    [
+     "v3",
+     "^flossen"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "A",
+   "prop": "tooth",
+   "title": "RUNDE 3: BISS",
+   "point": "A",
+   "label": "Zahn = Hand!",
+   "cue": [
+    [
+     "v4",
+     "^hand"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "slap",
+   "cue": [
+    "v5",
+    "^flosse",
+    "end",
+    0.2
+   ],
+   "word": "KLATSCH!"
+  },
+  {
+   "who": "A",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^bissspuren"
+  ],
+  "text": "Bissspuren auf Walknochen!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

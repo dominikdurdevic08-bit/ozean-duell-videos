@@ -1,0 +1,125 @@
+{
+ "A": {
+  "kind": "orca",
+  "name": "ORCA",
+  "short": "ORCA",
+  "col": "#e8eef5"
+ },
+ "B": {
+  "kind": "hammerhai",
+  "name": "HAMMERHAI",
+  "short": "HAMMERHAI",
+  "col": "#8adfc0"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    9,
+    6
+   ],
+   "label": [
+    "bis 9 m",
+    "bis 6 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "^neun|^9"
+    ],
+    [
+     "v2",
+     "^sechs|^6"
+    ]
+   ]
+  },
+  {
+   "type": "brain",
+   "who": "B",
+   "title": "RUNDE 2: SINNE",
+   "point": "B",
+   "label": "Spürt versteckte Rochen!",
+   "cue": [
+    [
+     "v3",
+     "^hammerkopf"
+    ],
+    [
+     "v3",
+     "^rochen"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "A",
+   "len": [
+    9,
+    6
+   ],
+   "label": [
+    "bis 10 t",
+    "bis 0,5 t"
+   ],
+   "cue": [
+    [
+     "v4",
+     "^zehn|^10"
+    ],
+    [
+     "v4",
+     "^halbe"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "slap",
+   "cue": [
+    "v5",
+    "^schwanz",
+    "end",
+    0.2
+   ],
+   "word": "KLATSCH!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^leber"
+  ],
+  "text": "Orcas fressen nur die Leber!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}
