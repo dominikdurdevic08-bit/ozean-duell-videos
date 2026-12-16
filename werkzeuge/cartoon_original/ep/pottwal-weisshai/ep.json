@@ -1,0 +1,116 @@
+{
+ "A": {
+  "kind": "pottwal",
+  "name": "POTTWAL",
+  "short": "POTTWAL",
+  "col": "#7fd3ff"
+ },
+ "B": {
+  "kind": "weisshai",
+  "name": "WEISSER HAI",
+  "short": "WEISSER HAI",
+  "col": "#ff8a6b"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    18,
+    6
+   ],
+   "label": [
+    "bis 18 m",
+    "ca. 6 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "achtzehn|^18"
+    ],
+    [
+     "v2",
+     "^sechs|^6"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 2: BISS",
+   "point": "B",
+   "label": "300 Zähne!",
+   "cue": [
+    [
+     "v3",
+     "dreihundert|^300"
+    ]
+   ]
+  },
+  {
+   "type": "brain",
+   "who": "A",
+   "title": "RUNDE 3: KÖPFCHEN",
+   "point": "A",
+   "label": "Größtes Gehirn!",
+   "cue": [
+    [
+     "v4",
+     "^gehirn"
+    ],
+    [
+     "v4",
+     "^tier"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "KOPFNUSS!"
+  },
+  {
+   "who": "A",
+   "type": "slap",
+   "cue": [
+    "v5",
+    "^schwanz",
+    "end",
+    0.2
+   ],
+   "word": "KLATSCH!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^klicks"
+  ],
+  "text": "Lautestes Tier der Welt!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

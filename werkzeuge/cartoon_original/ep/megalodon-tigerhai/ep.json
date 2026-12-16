@@ -1,0 +1,120 @@
+{
+ "A": {
+  "kind": "megalodon",
+  "name": "MEGALODON",
+  "short": "MEGALODON",
+  "col": "#b9c8d8"
+ },
+ "B": {
+  "kind": "tigerhai",
+  "name": "TIGERHAI",
+  "short": "TIGERHAI",
+  "col": "#e8c46a"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    18,
+    5
+   ],
+   "label": [
+    "bis 18 m",
+    "bis 5 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "achtzehn|^18"
+    ],
+    [
+     "v2",
+     "^fünf|^5"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 2: ZÄHNE",
+   "point": "B",
+   "label": "Knackt Panzer!",
+   "cue": [
+    [
+     "v3",
+     "^schildkröten"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "A",
+   "len": [
+    18,
+    5
+   ],
+   "label": [
+    "ca. 50 t",
+    "fast 1 t"
+   ],
+   "cue": [
+    [
+     "v4",
+     "fünfzig|^50"
+    ],
+    [
+     "v4",
+     "^eine$"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "snap",
+   "cue": [
+    "v5",
+    "^schnappt"
+   ],
+   "word": "MEGA-BISS!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^ausgestorben"
+  ],
+  "text": "Seit 3,6 Mio. Jahren weg!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}
