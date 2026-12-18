@@ -1,0 +1,17 @@
+{
+ "A": {"kind": "pottwal", "name": "POTTWAL", "short": "POTTWAL", "col": "#7fd3ff"},
+ "B": {"kind": "tigerhai", "name": "TIGERHAI", "short": "TIGERHAI", "col": "#e8c46a"},
+ "winner": "A",
+ "rounds": [
+  {"type": "weigh", "title": "RUNDE 1: GEWICHT", "point": "A", "len": [18, 5], "label": ["über 40 t", "fast 1 t"], "cue": [["v2", "vierzig|^40"], ["v2", "^eine$"]]},
+  {"type": "jaw", "who": "B", "prop": "gauge", "title": "RUNDE 2: ZÄHNE", "point": "B", "label": "Knackt Panzer!", "cue": [["v3", "^schildkröten"]]},
+  {"type": "size", "title": "RUNDE 3: LÄNGE", "point": "A", "len": [18, 5], "label": ["bis 18 m", "bis 5 m"], "cue": [["v4", "achtzehn|^18"], ["v4", "^fünf|^5"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "KOPFNUSS!"},
+  {"who": "A", "type": "slap", "cue": ["v5", "^schwanz", "end", 0.2], "word": "KLATSCH!"}
+ ],
+ "fact": {"cue": ["v6", "^stunde"], "text": "Über 1 Stunde tauchen!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}
+}
