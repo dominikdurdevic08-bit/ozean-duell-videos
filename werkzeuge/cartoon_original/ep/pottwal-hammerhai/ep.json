@@ -1,0 +1,17 @@
+{
+ "A": {"kind": "pottwal", "name": "POTTWAL", "short": "POTTWAL", "col": "#7fd3ff"},
+ "B": {"kind": "hammerhai", "name": "HAMMERHAI", "short": "HAMMERHAI", "col": "#8adfc0"},
+ "winner": "A",
+ "rounds": [
+  {"type": "size", "title": "RUNDE 1: LÄNGE", "point": "A", "len": [18, 6], "label": ["bis 18 m", "bis 6 m"], "cue": [["v2", "achtzehn|^18"], ["v2", "^sechs|^6"]]},
+  {"type": "brain", "who": "B", "title": "RUNDE 2: SINNE", "point": "B", "label": "Spürt versteckte Rochen!", "cue": [["v3", "^hammerkopf"], ["v3", "^rochen"]]},
+  {"type": "weigh", "title": "RUNDE 3: GEWICHT", "point": "A", "len": [18, 6], "label": ["über 40 t", "rund 0,5 t"], "cue": [["v4", "vierzig|^40"], ["v4", "^halbe"]]}
+ ],
+ "fight": [
+  {"who": "B", "type": "bite", "cue": ["v5", "^beißt"], "word": "HAPS!"},
+  {"who": "A", "type": "ram", "cue": ["v5", "^rammt"], "word": "KOPFNUSS!"},
+  {"who": "A", "type": "slap", "cue": ["v5", "^schwanz", "end", 0.2], "word": "KLATSCH!"}
+ ],
+ "fact": {"cue": ["v6", "^senkrecht"], "text": "Schläft senkrecht im Wasser!", "show": 1},
+ "cta": {"cue": ["v6", "^wer$"]}
+}
