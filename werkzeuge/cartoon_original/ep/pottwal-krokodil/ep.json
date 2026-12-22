@@ -1,0 +1,116 @@
+{
+ "A": {
+  "kind": "pottwal",
+  "name": "POTTWAL",
+  "short": "POTTWAL",
+  "col": "#7fd3ff"
+ },
+ "B": {
+  "kind": "krokodil",
+  "name": "SALZWASSERKROKODIL",
+  "short": "KROKODIL",
+  "col": "#a8e06a"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    18,
+    6
+   ],
+   "label": [
+    "bis 18 m",
+    "bis 6 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "achtzehn|^18"
+    ],
+    [
+     "v2",
+     "^sechs|^6"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 2: BISS",
+   "point": "B",
+   "label": "Stärkster gemessener Biss!",
+   "cue": [
+    [
+     "v3",
+     "^stärksten"
+    ]
+   ]
+  },
+  {
+   "type": "brain",
+   "who": "A",
+   "title": "RUNDE 3: KÖPFCHEN",
+   "point": "A",
+   "label": "Größtes Gehirn der Tiere!",
+   "cue": [
+    [
+     "v4",
+     "^größte"
+    ],
+    [
+     "v4",
+     "^gehirn"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "grab",
+   "cue": [
+    "v5",
+    "^packt"
+   ],
+   "word": "PACK!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "KOPFNUSS!"
+  },
+  {
+   "who": "A",
+   "type": "slap",
+   "cue": [
+    "v5",
+    "^schwanz",
+    "end",
+    0.2
+   ],
+   "word": "KLATSCH!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^meer"
+  ],
+  "text": "Schwimmt auch aufs Meer!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

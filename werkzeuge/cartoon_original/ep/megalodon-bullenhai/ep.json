@@ -1,0 +1,120 @@
+{
+ "A": {
+  "kind": "megalodon",
+  "name": "MEGALODON",
+  "short": "MEGALODON",
+  "col": "#b9c8d8"
+ },
+ "B": {
+  "kind": "bullenhai",
+  "name": "BULLENHAI",
+  "short": "BULLENHAI",
+  "col": "#8adfc0"
+ },
+ "winner": "A",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "A",
+   "len": [
+    18,
+    3
+   ],
+   "label": [
+    "bis 18 m",
+    "ca. 3 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "achtzehn|^18"
+    ],
+    [
+     "v2",
+     "^drei|^3"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "gauge",
+   "title": "RUNDE 2: BISS",
+   "point": "B",
+   "label": "Stärkster Biss für seine Größe!",
+   "cue": [
+    [
+     "v3",
+     "^stärksten"
+    ]
+   ]
+  },
+  {
+   "type": "weigh",
+   "title": "RUNDE 3: GEWICHT",
+   "point": "A",
+   "len": [
+    18,
+    3
+   ],
+   "label": [
+    "ca. 50 t",
+    "ca. 300 kg"
+   ],
+   "cue": [
+    [
+     "v4",
+     "fünfzig|^50"
+    ],
+    [
+     "v4",
+     "dreihundert|^300"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "B",
+   "type": "bite",
+   "cue": [
+    "v5",
+    "^beißt"
+   ],
+   "word": "HAPS!"
+  },
+  {
+   "who": "A",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "A",
+   "type": "snap",
+   "cue": [
+    "v5",
+    "^schnappt"
+   ],
+   "word": "MEGA-BISS!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^flüssen"
+  ],
+  "text": "Schwimmt auch in Flüssen!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}
