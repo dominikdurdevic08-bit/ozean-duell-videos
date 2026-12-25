@@ -1,0 +1,114 @@
+{
+ "A": {
+  "kind": "riesenkalmar",
+  "name": "RIESENKALMAR",
+  "short": "KALMAR",
+  "col": "#ff8a6b"
+ },
+ "B": {
+  "kind": "megalodon",
+  "name": "MEGALODON",
+  "short": "MEGALODON",
+  "col": "#b9c8d8"
+ },
+ "winner": "B",
+ "rounds": [
+  {
+   "type": "size",
+   "title": "RUNDE 1: LÄNGE",
+   "point": "B",
+   "len": [
+    13,
+    18
+   ],
+   "label": [
+    "bis 13 m",
+    "bis 18 m"
+   ],
+   "cue": [
+    [
+     "v2",
+     "dreizehn|^13"
+    ],
+    [
+     "v2",
+     "achtzehn|^18"
+    ]
+   ]
+  },
+  {
+   "type": "eye",
+   "who": "A",
+   "title": "RUNDE 2: AUGEN",
+   "point": "A",
+   "label": "Größte Augen im Tierreich!",
+   "cue": [
+    [
+     "v3",
+     "^größten"
+    ],
+    [
+     "v3",
+     "^fußball"
+    ]
+   ]
+  },
+  {
+   "type": "jaw",
+   "who": "B",
+   "prop": "tooth",
+   "title": "RUNDE 3: BISS",
+   "point": "B",
+   "label": "Zähne wie deine Hand!",
+   "cue": [
+    [
+     "v4",
+     "^hand"
+    ]
+   ]
+  }
+ ],
+ "fight": [
+  {
+   "who": "A",
+   "type": "grab",
+   "cue": [
+    "v5",
+    "^packt"
+   ],
+   "word": "PACK!"
+  },
+  {
+   "who": "B",
+   "type": "ram",
+   "cue": [
+    "v5",
+    "^rammt"
+   ],
+   "word": "RAMM!"
+  },
+  {
+   "who": "B",
+   "type": "snap",
+   "cue": [
+    "v5",
+    "^schnappt"
+   ],
+   "word": "MEGA-BISS!"
+  }
+ ],
+ "fact": {
+  "cue": [
+   "v6",
+   "^heute"
+  ],
+  "text": "Den Kalmar gibt's noch!",
+  "show": 1
+ },
+ "cta": {
+  "cue": [
+   "v6",
+   "^wer$"
+  ]
+ }
+}

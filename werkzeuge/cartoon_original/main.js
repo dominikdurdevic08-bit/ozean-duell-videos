@@ -168,10 +168,33 @@ function fangzahnfisch(a) {                 // fangtooth: small, dark, big bony 
   const st = [stroke([.2, -.4], [.12, -.05], [.2, .34])]; for (let k = 0; k < 4; k++) { const x = -.05 - k * .14; st.push(stroke([x, -.3 + k * .05], [x - .06, 0], [x, .25 - k * .03])); }
   return { L, st, eyes: [[.7, -.2, .07]], jaw: { h: [.45, .12], up: [[.45, .1], [.75, .06], [.97, .0]], lt: [[.45, .12], [.75, .1], [.95, .06]], lb: [[.93, .2], [.7, .32], [.45, .28]], nu: 4, nl: 3, tl: .2, col: C.head, max: .6, open: a.open || 0, closed: 1 } };
 }
-const MAKE = { tigerhai, hammerhai, anglerfisch, fangzahnfisch, megalodon, weisshai, bullenhai, blauwal, buckelwal, orca, krokodil, krebs, krake, pottwal };
-const BS = { tigerhai: 210, hammerhai: 210, anglerfisch: 190, fangzahnfisch: 180, megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, buckelwal: 245, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
-const TOP = { hammerhai: -.85, anglerfisch: -1.05, fangzahnfisch: -.62, krokodil: -.35, krake: -1.0, krebs: -.6, orca: -.85, megalodon: -.75, weisshai: -.65, bullenhai: -.7 };                                       // crown height
-const HEAD = { hammerhai: [.88, -.12], anglerfisch: [.7, .1], fangzahnfisch: [.72, .1], krake: [.25, -.25], krebs: [.8, .1], krokodil: [.85, .02], pottwal: [.75, .05], orca: [.8, .05], blauwal: [.85, .05], buckelwal: [.85, .05] };   // where the face is (for close-ups)
+function riesenkalmar(a, t) {                // giant squid, taken over from pottwal_original (reach stretches the tentacles)
+  const C = { body: '#e5564d', dark: '#b8383a', fin: '#d44a44' }, L = [], reach = a.reach || 0;
+  L.push({ p: smooth([[-.52, -.14], [-.82, -.44], [-1.04, -.02], [-.82, .44], [-.52, .14]]), c: C.fin, out: 1 });
+  // eight arms
+  for (let k = 0; k < 8; k++) { const side = (k - 3.5) / 3.5, left = [], right = [];
+    for (let i = 0; i <= 12; i++) { const u = i / 12, w = .055 * (1 - u * .8);
+      const x = .3 + u * (.55 + reach * .25), y = side * (.12 + u * .22 * (1 - reach * .6)) + Math.sin(t * 6 + k + u * 5) * .06 * u;
+      left.push([x, y - w]); right.push([x, y + w]); }
+    L.push({ p: smooth([...left, ...right.reverse()]), c: k % 2 ? C.body : C.dark, out: 1 }); }
+  // two long hunting tentacles with clubs; reach stretches them
+  const tl = .95 + reach * 1.25, tips = [];
+  for (const sd of [-1, 1]) { const left = [], right = [];
+    for (let i = 0; i <= 16; i++) { const u = i / 16, w = .035;
+      const x = .3 + u * tl, y = sd * (.08 + u * .1 * (1 - reach)) + Math.sin(t * 5 + sd + u * 6) * .07 * u * (1 - reach * .8);
+      left.push([x, y - w]); right.push([x, y + w]); if (i === 16) tips.push([x, y]); }
+    L.push({ p: smooth([...left, ...right.reverse()]), c: C.body, out: 1 });
+    const [x, y] = tips[tips.length - 1]; L.push({ p: ell(x + .06, y, .13, .07), c: C.dark, out: 1 }); }
+  const mantle = smooth([[.1, -.2], [-.3, -.23], [-.72, -.15], [-1.0, 0], [-.72, .15], [-.3, .23], [.1, .2]]);
+  L.push({ p: mantle, c: C.body, out: 1 });
+  for (const [x, y, r] of [[-.3, -.1, .045], [-.55, .05, .04], [-.15, .08, .035], [-.75, -.04, .03], [-.42, .12, .03]]) L.push({ p: ell(x, y, r, r * .8), c: C.dark, clip: mantle });
+  L.push({ p: ell(.2, 0, .16, .2), c: C.body, out: 1 });
+  return { L, st: [], eyes: [[.21, -.03, .13 * (a.eyeSc || 1)]] };
+}
+const MAKE = { riesenkalmar, tigerhai, hammerhai, anglerfisch, fangzahnfisch, megalodon, weisshai, bullenhai, blauwal, buckelwal, orca, krokodil, krebs, krake, pottwal };
+const BS = { riesenkalmar: 200, tigerhai: 210, hammerhai: 210, anglerfisch: 190, fangzahnfisch: 180, megalodon: 230, weisshai: 205, bullenhai: 205, blauwal: 255, buckelwal: 245, orca: 215, krokodil: 215, krebs: 200, krake: 175, pottwal: 225 };   // default size per kind
+const TOP = { riesenkalmar: -.5, hammerhai: -.85, anglerfisch: -1.05, fangzahnfisch: -.62, krokodil: -.35, krake: -1.0, krebs: -.6, orca: -.85, megalodon: -.75, weisshai: -.65, bullenhai: -.7 };                                       // crown height
+const HEAD = { riesenkalmar: [.21, -.03], hammerhai: [.88, -.12], anglerfisch: [.7, .1], fangzahnfisch: [.72, .1], krake: [.25, -.25], krebs: [.8, .1], krokodil: [.85, .02], pottwal: [.75, .05], orca: [.8, .05], blauwal: [.85, .05], buckelwal: [.85, .05] };   // where the face is (for close-ups)
 
 function pottwalJaw(open, lw) {
   const hx = .34, hy = .24, an = open * .55, c = Math.cos(an), sn = Math.sin(an);
@@ -281,7 +304,7 @@ const FL = HIT[2].t + (HIT[2].type === 'roll' ? .9 : 0);                     // 
 const SCORE = [...CFG.rounds.map((r, i) => [RT[i][1] - .7, r.point]), [FL + 1.25, WIN]];
 const FLASH = [T.r1, T.r2, T.r3, T.fight, T.win];
 const CLASH = .62;
-const hasJaw = k => !['blauwal', 'buckelwal', 'krebs', 'krake'].includes(k);
+const hasJaw = k => !['blauwal', 'buckelwal', 'krebs', 'krake', 'riesenkalmar'].includes(k);
 const scr = (cam, x, y) => [(x - cam.x) * cam.z + 540, (y - cam.y) * cam.z + 960];   // world → design screen
 
 function scene(t) {
@@ -399,6 +422,19 @@ const ROUND = {
     const lunge = 60 * Math.max(0, p.punch);
     return { cam: { x: 560, y: 1030, z: 1.15 + (t > hit ? .15 * Math.exp(-(t - hit) * 5) : 0) }, depth: .4, items: [[kind, 380 + lunge, 1030, 230, 1, p]], pre, ui };
   },
+  eye(t, l, D, r, ct, P) {                          // slow push-in on the huge eye, a football pops up next to it for scale
+    const p = P[r.who], kind = KIND[r.who], sc = 215, x = 520, y = 1020; p.ph = t * 3; p.look = Math.sin(t * 2); p.blink = l > 1.6 && l < 1.75;
+    p.eyeSc = 1 + .2 * ss(seg(t, ct[0], ct[0] + .5));
+    const hd = [x + HEAD[kind][0] * sc, y + HEAD[kind][1] * sc], zk = eio(seg(l, 0, 1.6));
+    const cam = { x: lerp(540, hd[0], zk), y: lerp(1000, hd[1] + 40, zk), z: lerp(1, 2.1, zk) };
+    const ui = [() => { pop(t, ct[0], r.label, 540, 545, 84, '#ffffff');
+      if (t > ct[1]) { const k = back(clamp((t - ct[1]) / .35), 2); g.save(); g.translate(790 * s, 1270 * s); g.scale(k * s, k * s); g.rotate(Math.sin(t * 3) * .15);
+        g.lineJoin = 'round'; g.strokeStyle = LINE; g.lineWidth = 9; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 0, 105, 0, TAU); g.fill(); g.save(); g.clip(); g.fillStyle = '#23262e';
+        const pent = (cx, cy, rr, ro) => { g.beginPath(); for (let q = 0; q < 5; q++) { const an = ro + q / 5 * TAU; g.lineTo(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr); } g.closePath(); g.fill(); };
+        pent(0, 0, 40, -Math.PI / 2); for (let q = 0; q < 5; q++) { const an = -Math.PI / 2 + q / 5 * TAU; pent(Math.cos(an) * 100, Math.sin(an) * 100, 34, an + Math.PI); g.lineWidth = 6; g.beginPath(); g.moveTo(Math.cos(an) * 40, Math.sin(an) * 40); g.lineTo(Math.cos(an) * 70, Math.sin(an) * 70); g.stroke(); }
+        g.restore(); g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 105, 0, TAU); g.stroke(); g.restore(); } }];
+    return { cam, depth: .8, items: [[kind, x, y, sc, 1, p]], ui };
+  },
   brain(t, l, D, r, ct, P) {                        // the octopus unscrews a jar, then the light bulb goes on
     const p = P[r.who], kind = KIND[r.who], t0 = t - l;
     p.reach = .55 * ss(seg(t, t0 + .4, ct[0] - .3)) * (1 - .6 * ss(seg(t, ct[0] + .3, ct[0] + .9))); p.curl = .3 * Math.sin(t * 3); p.look = 1;
@@ -441,7 +477,7 @@ function fight(t, P) {
       const lunge = (h.type === 'grab' ? 70 : 115) * ss(seg(t, tc - .25, tc)) * (1 - ss(seg(t, nx - .05, nx + .25)));
       pos[X][0] += dx * lunge;
       if (hasJaw(KIND[X])) { if (t > tc - .38 && t < tc - .02) P[X].open = .95; else if (hold) P[X].open = .12; }
-      if (KIND[X] === 'krake') P[X].reach = ss(seg(t, tc - .35, tc)) * (1 - ss(seg(t, nx, nx + .3))) * .8;
+      if (KIND[X] === 'krake' || KIND[X] === 'riesenkalmar') P[X].reach = ss(seg(t, tc - .35, tc)) * (1 - ss(seg(t, nx, nx + .3))) * .8;
       if (hold) { const w = ss(seg(t, tc, tc + .2)); pos[Y][1] += Math.sin(t * 13) * 10 * w; P[Y].rot = Math.sin(t * 9) * .09 * w; pos[X][1] += Math.sin(t * 11 + 1) * 6 * w;
         if (h.type === 'grab') pos[Y][0] -= dx * 70 * w; }
     }
@@ -473,7 +509,7 @@ function fight(t, P) {
   const cam = { x: 540 + 40 * ss(seg(t, T.fight + .8, T.fight + 1.6)) * SIDE_DIR[LOS] * -1 * 0, y: lerp(1040, 920, ss(seg(t, FL, FL + 1.3))), z: fz + punch };
   const pre = [() => {                              // bubble trail behind the flying loser
     if (t > FL) { const R = mulberry(5); for (let i = 0; i < 14; i++) { const f = seg(t - i * .05, FL, FL + 1.4); if (f <= 0) continue; const away = SIDE_DIR[WIN], x = lerp(away > 0 ? 820 : 260, away > 0 ? 1560 : -480, ei(f)), y = lerp(1050, 240, eo(f));
-      g.fillStyle = KIND[LOS] === 'krake' ? 'rgba(20,16,40,.8)' : 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(x + (R() - .5) * 60, y + (R() - .5) * 60, 22 + i * 3, 0, TAU); g.fill(); g.strokeStyle = LINE; g.lineWidth = 5; g.stroke(); } } }];
+      g.fillStyle = KIND[LOS] === 'krake' || KIND[LOS] === 'riesenkalmar' ? 'rgba(20,16,40,.8)' : 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(x + (R() - .5) * 60, y + (R() - .5) * 60, 22 + i * 3, 0, TAU); g.fill(); g.strokeStyle = LINE; g.lineWidth = 5; g.stroke(); } } }];
   if (roll) pre.push(() => { g.save(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 9; g.lineCap = 'round'; const cx = pos[roll.X][0] + SIDE_DIR[roll.X] * 160, cy = pos[roll.X][1];
     for (let q = 0; q < 3; q++) { const a0 = t * 14 + q * 2.1; g.beginPath(); g.ellipse(cx, cy, 320, 120, 0, a0, a0 + 1.3); g.stroke(); } g.restore(); });
   const ui = [() => { title(t, 'KAMPF!', T.fight + .05, T.fight + .9, 640, 170, '#ffd23f'); HIT.forEach((h, i) => word(t, h.t + (i === 2 && h.type === 'roll' ? 0 : 0), h.word, 540, 640, h.word.length > 8 ? 96 : 130)); }];
@@ -559,6 +595,7 @@ const EVR = []; CFG.rounds.forEach((r, i) => { const ct = r.cue.map((_, j) => C[
   if (r.type === 'jaw') { [.8, 1.35, 1.9].map(c => t0 + c).filter(c => c < ct[0] - .4).forEach(c => EVR.push({ t: c, type: 'chomp' })); EVR.push({ t: ct[0] + .55, type: 'snap' }); EVR.push({ t: ct[0], type: 'pop' }); }
   if (r.type === 'race') { EVR.push({ t: t0 + .3, type: 'race', d: RT[i][1] - t0 }); EVR.push({ t: ct[0], type: 'zoom' }); }
   if (r.type === 'light') EVR.push({ t: ct[0], type: 'bulb' });
+  if (r.type === 'eye') { EVR.push({ t: ct[0], type: 'pop' }); EVR.push({ t: ct[1], type: 'pop' }); }
   if (r.type === 'punch') EVR.push({ t: ct[0], type: 'crack' });
   if (r.type === 'brain') { EVR.push({ t: ct[0], type: 'lid' }); EVR.push({ t: ct[1], type: 'bulb' }); }
   if (r.type === 'extinct') { EVR.push({ t: ct[0], type: 'stamp' }); EVR.push({ t: ct[1], type: 'twinkle' }); }
